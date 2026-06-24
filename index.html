@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CipherBionics — Functional bionic hands. Under $2,000.</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="description" content="CipherBionics builds CipherHand: an EMG-controlled prosthetic hand engineered for emerging markets. True myoelectric control, serviceable, locally manufacturable — under $2,000." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080a;
+  --bg-2:#0e0e11;
+  --panel:#141417;
+  --panel-2:#1a1a1e;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --txt:#f3efe6;
+  --muted:#9b958a;
+  --muted-2:#6e6a62;
+  --gold:#f4a62b;
+  --gold-bright:#ffc366;
+  --gold-deep:#c97e16;
+  --glow:rgba(244,166,43,.18);
+  --maxw:1160px;
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.05}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.gold{color:var(--gold)}
+section{position:relative}
+
+/* ---------- top progress + nav ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));z-index:100;box-shadow:0 0 12px var(--glow)}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;transition:background .4s,backdrop-filter .4s,border-color .4s,padding .4s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{background:rgba(8,8,10,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 28px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:18px}
+.brand .mark{height:34px;width:auto;flex:0 0 auto;display:block}
+nav.scrolled .brand .mark{height:30px;transition:height .4s}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a.lnk{font-size:14.5px;color:var(--muted);transition:color .25s;position:relative}
+.navlinks a.lnk:hover{color:var(--txt)}
+.navlinks a.lnk::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--gold);transition:width .25s}
+.navlinks a.lnk:hover::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Space Grotesk';font-weight:600;font-size:14.5px;
+  padding:11px 20px;border-radius:100px;cursor:pointer;border:1px solid transparent;transition:.25s;
+}
+.btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#1a1205;box-shadow:0 6px 24px -8px var(--gold)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--gold)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.navtoggle{display:none;background:none;border:0;color:var(--txt);cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 78% 12%,rgba(244,166,43,.13),transparent 60%),
+  radial-gradient(700px 600px at 8% 90%,rgba(244,166,43,.06),transparent 55%);
+  pointer-events:none}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 70% 30%,#000,transparent 75%);opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.02);padding:7px 14px;border-radius:100px;margin-bottom:26px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(40px,7vw,84px);font-weight:600;max-width:14ch}
+.hero h1 .price{background:linear-gradient(135deg,var(--gold-bright),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(16px,2.1vw,20px);color:var(--muted);max-width:54ch;margin:26px 0 36px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.waveform{margin-top:54px;width:100%;max-width:640px;height:64px;opacity:.9}
+.waveform path{fill:none;stroke:var(--gold);stroke-width:2;filter:drop-shadow(0 0 6px var(--glow))}
+.hero-foot{display:flex;gap:38px;flex-wrap:wrap;margin-top:50px;padding-top:30px;border-top:1px solid var(--line)}
+.hero-foot .item .n{font-family:'Space Grotesk';font-weight:700;font-size:26px}
+.hero-foot .item .l{font-size:13px;color:var(--muted)}
+
+/* ---------- section heading ---------- */
+.sec{padding:110px 0}
+.sec-head{max-width:720px;margin-bottom:56px}
+.kicker{font-family:'JetBrains Mono';font-size:13px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold)}
+.sec-head h2{font-size:clamp(30px,4.4vw,50px);font-weight:600}
+.sec-head p{color:var(--muted);font-size:17px;margin-top:18px}
+
+/* ---------- problem ---------- */
+.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.3s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--line-2);transform:translateY(-4px);background:var(--panel-2)}
+.card .idx{font-family:'JetBrains Mono';font-size:13px;color:var(--gold);border:1px solid var(--line-2);width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;margin-bottom:22px}
+.card h3{font-size:21px;font-weight:600;margin-bottom:12px}
+.card p{color:var(--muted);font-size:15.5px}
+.card .big{font-family:'Space Grotesk';font-weight:700;font-size:40px;color:var(--txt);line-height:1;margin-bottom:6px}
+.card .big .u{color:var(--gold);font-size:24px}
+
+/* ---------- solution ---------- */
+#solution{background:linear-gradient(180deg,var(--bg),var(--bg-2),var(--bg))}
+.sol-top{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;margin-bottom:70px}
+.sol-statement{font-family:'Space Grotesk';font-size:clamp(22px,3vw,30px);font-weight:500;line-height:1.35}
+.sol-statement b{color:var(--gold);font-weight:600}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{font-size:13.5px;color:var(--txt);border:1px solid var(--line-2);border-radius:100px;padding:8px 15px;background:rgba(255,255,255,.02)}
+.chip .gold{font-weight:600}
+.compare{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.compare h4{font-size:14px;color:var(--muted);font-weight:500;margin-bottom:24px;display:flex;justify-content:space-between}
+.bar-row{margin-bottom:18px}
+.bar-row .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.bar-row .name{color:var(--txt)}
+.bar-row .val{font-family:'JetBrains Mono';color:var(--muted)}
+.track{height:9px;background:rgba(255,255,255,.05);border-radius:100px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:100px;background:#3a3a40;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar-row.ours .val{color:var(--gold)}
+.bar-row.ours .name{color:var(--gold);font-weight:600}
+.bar-row.ours .fill{background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));box-shadow:0 0 16px var(--glow)}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pillar{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.3s}
+.pillar:hover{border-color:var(--gold);transform:translateY(-4px)}
+.pillar .ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;background:rgba(244,166,43,.1);border:1px solid rgba(244,166,43,.25)}
+.pillar .ico svg{width:23px;height:23px;stroke:var(--gold);fill:none;stroke-width:1.7}
+.pillar h3{font-size:19px;font-weight:600;margin-bottom:10px}
+.pillar p{color:var(--muted);font-size:15px}
+
+/* ---------- lineage ---------- */
+.lineage{display:grid;grid-template-columns:.95fr 1.05fr;gap:54px;align-items:center}
+.lin-media{display:flex;flex-direction:column;align-items:center;gap:14px}
+.video-frame{position:relative;width:100%;max-width:330px;border-radius:24px;overflow:hidden;border:1px solid var(--line-2);background:#000;box-shadow:0 30px 70px -28px rgba(0,0,0,.85),0 0 0 6px rgba(244,166,43,.05)}
+.video-frame video{width:100%;display:block;aspect-ratio:716/1280;object-fit:cover}
+.play-ov{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;cursor:pointer;background:linear-gradient(180deg,rgba(8,8,10,.05),rgba(8,8,10,.5));transition:opacity .4s}
+.play-ov.hide{opacity:0;pointer-events:none}
+.play-ov .pbtn{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--gold-bright),var(--gold));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(244,166,43,.12),0 0 44px var(--glow);transition:transform .25s}
+.play-ov:hover .pbtn{transform:scale(1.08)}
+.play-ov .pbtn svg{width:28px;height:28px;margin-left:5px;fill:#1a1205}
+.video-frame .vtag{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(8,8,10,.72);backdrop-filter:blur(6px);border:1px solid var(--line-2);border-radius:100px;padding:6px 13px;font-size:12px;font-family:'JetBrains Mono';display:flex;align-items:center;gap:7px}
+.video-frame .vtag.hide{opacity:0;transition:opacity .4s}
+.vtag .gd{color:var(--gold)}
+.lin-caption{font-family:'JetBrains Mono';font-size:12.5px;color:var(--muted);text-align:center}
+.lin-caption .gd{color:var(--gold)}
+.timeline{position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--gold),var(--line))}
+.tl{position:relative;margin-bottom:34px}
+.tl:last-child{margin-bottom:0}
+.tl::before{content:"";position:absolute;left:-33px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(244,166,43,.12)}
+.tl.future::before{border-color:var(--muted-2);box-shadow:none}
+.tl .st{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.tl.future .st{color:var(--muted-2)}
+.tl h3{font-size:23px;font-weight:600;margin-bottom:8px}
+.tl p{color:var(--muted);font-size:15.5px;max-width:46ch}
+.tl .links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.tl .links a{font-size:13px;font-family:'JetBrains Mono';color:var(--txt);border:1px solid var(--line-2);padding:6px 12px;border-radius:8px;transition:.25s}
+.tl .links a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- founder ---------- */
+#founder{background:var(--bg-2)}
+.founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:54px;align-items:center}
+.f-photo{position:relative}
+.f-photo img{width:100%;max-width:360px;border-radius:var(--r);display:block;filter:contrast(1.03) saturate(1.02);border:1px solid var(--line)}
+.f-photo::after{content:"";position:absolute;inset:0;max-width:360px;border-radius:var(--r);box-shadow:inset 0 -80px 90px -40px rgba(244,166,43,.16);pointer-events:none}
+.f-photo .handle{position:absolute;left:18px;bottom:16px;font-family:'JetBrains Mono';font-size:13px;color:var(--gold);background:rgba(8,8,10,.6);padding:5px 10px;border-radius:7px;backdrop-filter:blur(4px)}
+.founder h3{font-size:clamp(26px,3.4vw,36px);font-weight:600}
+.founder .role{color:var(--gold);font-family:'JetBrains Mono';font-size:14px;margin:8px 0 22px}
+.founder .bio{color:var(--muted);font-size:16.5px;max-width:54ch}
+.f-stats{display:flex;gap:34px;flex-wrap:wrap;margin:28px 0 30px}
+.f-stats .s .n{font-family:'Space Grotesk';font-weight:700;font-size:28px}
+.f-stats .s .l{font-size:13px;color:var(--muted)}
+.f-creds{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.f-creds span{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:6px 13px}
+.quote{margin-top:80px;border-left:2px solid var(--gold);padding:6px 0 6px 32px;max-width:860px}
+.quote p{font-family:'Space Grotesk';font-size:clamp(20px,2.8vw,30px);font-weight:500;line-height:1.4}
+.quote .by{font-family:'JetBrains Mono';font-size:14px;color:var(--gold);margin-top:20px}
+
+/* ---------- cta + footer ---------- */
+.cta-band{padding:96px 0;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 320px at 50% 20%,rgba(244,166,43,.12),transparent 65%)}
+.cta-band .wrap{position:relative}
+.cta-band h2{font-size:clamp(30px,5vw,54px);font-weight:600;max-width:18ch;margin:0 auto}
+.cta-band p{color:var(--muted);font-size:18px;margin:22px auto 36px;max-width:50ch}
+footer{border-top:1px solid var(--line);padding:46px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.foot .brand{font-size:17px}
+.foot .site{font-family:'JetBrains Mono';font-size:14px;color:var(--muted)}
+.foot .site a:hover{color:var(--gold)}
+.foot .fine{font-size:13px;color:var(--muted-2);width:100%;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .navlinks{position:fixed;inset:0 0 0 auto;width:min(78vw,320px);background:var(--bg-2);flex-direction:column;align-items:flex-start;justify-content:center;gap:26px;padding:40px;transform:translateX(100%);transition:transform .35s;border-left:1px solid var(--line)}
+  .navlinks.open{transform:none}
+  .navtoggle{display:block;z-index:95}
+  .prob-grid,.pillars{grid-template-columns:1fr}
+  .sol-top,.lineage,.founder{grid-template-columns:1fr;gap:34px}
+  .f-photo img,.f-photo::after{max-width:100%}
+  .sec{padding:80px 0}
+  .quote{margin-top:50px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 20px}
+  nav{padding:14px 20px}
+  .hero-foot{gap:24px}
+  .hero-foot .item .n{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav">
+  <a href="#top" class="brand">
+    <img class="mark" src="assets/logo_mark.png" alt="CipherBionics logo">
+    <span class="brandtext">Cipher<span style="color:var(--gold)">Bionics</span></span>
+  </a>
+  <div class="navlinks" id="navlinks">
+    <a class="lnk" href="#problem">Problem</a>
+    <a class="lnk" href="#solution">Solution</a>
+    <a class="lnk" href="#lineage">HexDigit</a>
+    <a class="lnk" href="#founder">Founder</a>
+    <a class="btn btn-gold" href="#contact">Get in touch</a>
+  </div>
+  <button class="navtoggle" id="navtoggle" aria-label="Menu">
+    <svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="gridbg"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="dot"></span> EMG-controlled prosthetics for the real world</div>
+    <h1 class="reveal d1">Functional bionic hands.<br><span class="price">Under $2,000.</span></h1>
+    <p class="sub reveal d2">CipherBionics builds <b style="color:var(--txt)">CipherHand</b> — a true myoelectric prosthetic hand engineered for emerging markets. Intent-driven control, field-serviceable, and manufacturable locally. The technology exists; we're fixing the part that doesn't — affordability.</p>
+    <div class="hero-cta reveal d3">
+      <a href="#contact" class="btn btn-gold">Get in touch →</a>
+      <a href="#lineage" class="btn btn-ghost">See the lineage</a>
+    </div>
+    <svg class="waveform reveal d3" viewBox="0 0 640 64" preserveAspectRatio="none"><path id="wave" d=""/></svg>
+    <div class="hero-foot reveal d3">
+      <div class="item"><div class="n gold">20×</div><div class="l">cheaper than comparable myoelectric hands</div></div>
+      <div class="item"><div class="n">100+</div><div class="l">hardware units shipped internationally</div></div>
+      <div class="item"><div class="n">1.5B</div><div class="l">people living with disability worldwide</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">The problem</div>
+      <h2>The tech exists. Access doesn't.</h2>
+      <p>Myoelectric prosthetics are a solved engineering problem in wealthy markets — and entirely out of reach almost everywhere else.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="card reveal">
+        <div class="idx">01</div>
+        <div class="big">1.5<span class="u">B</span></div>
+        <h3>Massive unmet need</h3>
+        <p>People live with disability globally. Upper-limb prosthetic access across MENA is near-zero for most amputees.</p>
+      </div>
+      <div class="card reveal d1">
+        <div class="idx">02</div>
+        <div class="big">$10k<span class="u">+</span></div>
+        <h3>Price barrier</h3>
+        <p>The lowest-cost functional myoelectric hands start around $10,000. For most people, the technology exists — affordability doesn't.</p>
+      </div>
+      <div class="card reveal d2">
+        <div class="idx">03</div>
+        <div class="big" style="font-size:30px;padding-top:8px">Built for<br>insurance</div>
+        <h3>System mismatch</h3>
+        <p>Existing products target insurance markets and high-cost healthcare — not local manufacture, serviceability, or NGO distribution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="sec" id="solution">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Our solution</div>
+      <h2>Meet CipherHand.</h2>
+    </div>
+    <div class="sol-top">
+      <div class="reveal">
+        <p class="sol-statement">An <b>EMG-controlled</b> prosthetic hand engineered for emerging markets — <b>under $2,000</b>, intent-driven, serviceable, and manufacturable locally.</p>
+        <div class="chip-row">
+          <span class="chip"><span class="gold">True</span> myoelectric control</span>
+          <span class="chip"><span class="gold">3D-printable</span> design</span>
+          <span class="chip"><span class="gold">Field-repairable</span> electronics</span>
+          <span class="chip">Built for <span class="gold">NGO</span> distribution</span>
+        </div>
+      </div>
+      <div class="compare reveal d1" id="compare">
+        <h4><span>Functional myoelectric hand — price</span><span>USD</span></h4>
+        <div class="bar-row"><div class="top"><span class="name">Ottobock bebionic</span><span class="val">$40,000+</span></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+        <div class="bar-row"><div class="top"><span class="name">Psyonic Ability Hand</span><span class="val">$15,500</span></div><div class="track"><div class="fill" data-w="39"></div></div></div>
+        <div class="bar-row"><div class="top"><span class="name">Open Bionics Hero Arm</span><span class="val">$10,000+</span></div><div class="track"><div class="fill" data-w="25"></div></div></div>
+        <div class="bar-row ours"><div class="top"><span class="name">CipherHand</span><span class="val">$2,000</span></div><div class="track"><div class="fill" data-w="5"></div></div></div>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-7 4 14 2-7h3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.5" cy="12" r="1.5" fill="#f4a62b" stroke="none"/></svg></div>
+        <h3>Robust EMG decoding</h3>
+        <p>A proven EMG pipeline detects intent from residual forearm muscles — fast open/close control with low false activations.</p>
+      </div>
+      <div class="pillar reveal d1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.5 5.2l-6 6 2.6 2.6 6-6a4 4 0 005.2-5.5l-2.4 2.4-2.2-.4-.4-2.2 2.4-2.4z" stroke-linejoin="round"/></svg></div>
+        <h3>Designed for service</h3>
+        <p>Modular fingers, replaceable actuators, and field-repairable electronics — with parts sourced from regional suppliers.</p>
+      </div>
+      <div class="pillar reveal d2">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" /></svg></div>
+        <h3>Local manufacturability</h3>
+        <p>A 3D-printable design with locally sourceable components — repairable by a technician with basic tools, anywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINEAGE -->
+<section class="sec" id="lineage">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Product lineage</div>
+      <h2>From a third thumb to a full hand.</h2>
+      <p>CipherHand isn't a render. It stands on hardware that's already in the world — built, documented, and shipped.</p>
+    </div>
+    <div class="lineage">
+      <div class="lin-media reveal">
+        <div class="video-frame" id="hexvideo">
+          <video playsinline preload="metadata" poster="assets/hexdigit_poster.jpg">
+            <source src="assets/hexdigit.mp4" type="video/mp4">
+          </video>
+          <div class="vtag"><span class="gd">●</span> EMG-controlled third thumb</div>
+          <div class="play-ov" id="playov">
+            <div class="pbtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+        </div>
+        <div class="lin-caption">Live HexDigit demo — <span class="gd">real hardware, not a render</span></div>
+      </div>
+      <div class="timeline reveal d1">
+        <div class="tl">
+          <div class="st">Proof of concept · Live</div>
+          <h3>HexDigit</h3>
+          <p>The world's first openly available EMG-controlled wearable third thumb. Live on GitHub with a reproducible signal stack, and backed by Upside Down Labs — a working proof that the control pipeline holds up in the real world.</p>
+          <div class="links">
+            <a href="#" target="_blank" rel="noopener">↗ GitHub</a>
+            <a href="#" target="_blank" rel="noopener">↗ Backed by Upside Down Labs</a>
+          </div>
+        </div>
+        <div class="tl future">
+          <div class="st">Next · In development</div>
+          <h3>CipherHand</h3>
+          <p>The same proven EMG decoding, scaled into a full five-finger prosthetic hand — serviceable, locally manufacturable, and priced under $2,000 for institutional and NGO channels.</p>
+          <div class="links"><a href="#contact">→ Follow the build</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="sec" id="founder">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Founder</div>
+      <h2>Built by someone who ships.</h2>
+    </div>
+    <div class="founder">
+      <div class="f-photo reveal">
+        <img src="assets/founder_bsides.jpg" alt="Rahul Thareja, founder of CipherBionics, with his BSides Kerala 2025 award and EMG armband">
+        <span class="handle">c1ph3r</span>
+      </div>
+      <div class="reveal d1">
+        <h3>Rahul Thareja</h3>
+        <div class="role">Founder &amp; CEO — hardware engineer · cybersecurity practitioner</div>
+        <p class="bio">A self-taught EMG signal-processing engineer with a robotics background (Jetsons Robotics, IIT&nbsp;Kanpur–incubated). Rahul has built and shipped 10+ hardware products internationally — and now he's turning that track record toward making functional prosthetics affordable.</p>
+        <div class="f-stats">
+          <div class="s"><div class="n gold" data-count="10" data-suffix="+">0</div><div class="l">hardware products shipped</div></div>
+          <div class="s"><div class="n" data-count="100" data-suffix="+">0</div><div class="l">orders shipped globally</div></div>
+          <div class="s"><div class="n" data-count="65" data-suffix="+">0</div><div class="l">orders via Tindie</div></div>
+        </div>
+        <div class="f-creds">
+          <span>Speaker · DEF CON</span><span>Speaker · BSides</span><span>Speaker · Seasides</span><span>Press · CNX Software</span>
+        </div>
+      </div>
+    </div>
+    <div class="quote reveal">
+      <p>"I taught myself EMG. I printed in TPU for the first time. I built it, documented it, and gave it to the world for free. That's what happens when I put my mind to something. <span class="gold">CipherHand is next.</span>"</p>
+      <div class="by">— Rahul Thareja · c1ph3r</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="contact">
+  <div class="wrap reveal">
+    <h2>Affordable bionic hands aren't a someday problem.</h2>
+    <p>If you're an NGO, rehabilitation partner, investor, or builder who wants in — let's talk.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a href="mailto:hello@cipherbionics.com" class="btn btn-gold">Get in touch →</a>
+      <a href="https://cipherbionics.com" target="_blank" rel="noopener" class="btn btn-ghost">cipherbionics.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="brand" style="flex-direction:column;align-items:flex-start;gap:8px">
+      <img src="assets/logo_mark.png" alt="CipherBionics logo" style="height:46px;width:auto;display:block">
+      <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:.22em;color:var(--muted-2)">ENHANCE · RESTORE · ADVANCE</span>
+    </a>
+    <div class="site"><a href="https://cipherbionics.com" target="_blank" rel="noopener">cipherbionics.com</a> · New Delhi → Abu Dhabi</div>
+    <div class="fine">© <span id="yr"></span> CipherBionics. Functional bionic hands, under $2,000.</div>
+  </div>
+</footer>
+
+<script>
+// year
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// nav scroll + progress
+const nav=document.getElementById('nav'), prog=document.getElementById('progress');
+function onScroll(){
+  const sc=window.scrollY;
+  nav.classList.toggle('scrolled', sc>40);
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(sc/h*100)+'%';
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+// mobile menu
+const toggle=document.getElementById('navtoggle'), links=document.getElementById('navlinks');
+toggle.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+// reveal on scroll
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// price bars animate when in view
+const cmp=document.getElementById('compare');
+const cio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){cmp.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');cio.unobserve(e.target)}})},{threshold:.4});
+cio.observe(cmp);
+
+// counters
+function animate(el){
+  const target=+el.dataset.count, suf=el.dataset.suffix||''; let s=null, dur=1300;
+  function step(t){if(!s)s=t;const p=Math.min((t-s)/dur,1);const e=1-Math.pow(1-p,3);el.textContent=Math.round(e*target)+suf;if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+const nio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){animate(e.target);nio.unobserve(e.target)}})},{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>nio.observe(el));
+
+// hexdigit video: click-to-play with custom overlay
+(function(){
+  const frame=document.getElementById('hexvideo'); if(!frame)return;
+  const vid=frame.querySelector('video'), ov=document.getElementById('playov'), tag=frame.querySelector('.vtag');
+  function start(){vid.play();ov.classList.add('hide');tag.classList.add('hide');vid.setAttribute('controls','')}
+  ov.addEventListener('click',start);
+  vid.addEventListener('pause',()=>{if(!vid.ended&&vid.currentTime>0){/*keep controls*/}});
+  vid.addEventListener('ended',()=>{ov.classList.remove('hide');tag.classList.remove('hide');vid.removeAttribute('controls');vid.currentTime=0});
+})();
+
+// animated EMG waveform in hero
+(function(){
+  const path=document.getElementById('wave'); if(!path)return;
+  const W=640,H=64,mid=H/2; let t=0;
+  function burst(x){ // emg-like spiky burst envelope
+    const c=W*0.5; const env=Math.exp(-Math.pow((x-c)/120,2));
+    return env;
+  }
+  function frame(){
+    t+=0.05; let d='M0 '+mid;
+    for(let x=0;x<=W;x+=4){
+      const env=0.35+0.65*burst(x);
+      const noise=(Math.sin(x*0.6+t*3)+Math.sin(x*1.3-t*2)*0.6+Math.sin(x*2.7+t)*0.3);
+      const y=mid - noise*env*mid*0.78;
+      d+=' L'+x+' '+y.toFixed(1);
+    }
+    path.setAttribute('d',d);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
