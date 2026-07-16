@@ -16,3 +16,10 @@ desktop.ini
 assets/CipherGrip.mp4
 assets/CipherGrip_web.mp4
 assets/CipherGrip_final.mp4
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
