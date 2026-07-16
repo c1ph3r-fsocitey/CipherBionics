@@ -6,7 +6,7 @@
 <title>CipherBionics — Functional bionic hands. Under $2,000.</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<meta name="description" content="CipherBionics builds CipherHand: an EMG-controlled prosthetic hand engineered for emerging markets. True myoelectric control, serviceable, locally manufacturable — under $2,000." />
+<meta name="description" content="CipherBionics builds CipherGrip: an EMG-controlled bionic hand engineered for emerging markets. True myoelectric control, serviceable, locally manufacturable — under $2,000." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -169,6 +169,25 @@ nav.scrolled .brand .mark{height:30px;transition:height .4s}
 .tl .links a{font-size:13px;font-family:'JetBrains Mono';color:var(--txt);border:1px solid var(--line-2);padding:6px 12px;border-radius:8px;transition:.25s}
 .tl .links a:hover{border-color:var(--gold);color:var(--gold)}
 
+/* ---------- ciphergrip showcase ---------- */
+#ciphergrip{background:linear-gradient(180deg,var(--bg),var(--bg-2),var(--bg))}
+.cg-showcase{display:grid;grid-template-columns:.82fr 1.18fr;gap:54px;align-items:center}
+.cg-media{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cg-media .video-frame{max-width:300px}
+.cg-photo{position:relative;width:100%;max-width:300px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.cg-photo img{width:100%;display:block}
+.cg-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -60px 70px -40px rgba(244,166,43,.15);pointer-events:none}
+.cg-photo .pcap{position:absolute;left:11px;bottom:9px;font-family:'JetBrains Mono';font-size:11px;color:var(--gold);background:rgba(8,8,10,.62);backdrop-filter:blur(4px);padding:4px 9px;border-radius:6px}
+.cg-lead{font-size:18px;color:var(--muted);max-width:54ch;margin-bottom:28px}
+.cg-lead b{color:var(--txt);font-weight:600}
+.cg-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px}
+.cg-feat{display:flex;gap:13px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px;transition:.3s}
+.cg-feat:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.cg-feat .fico{flex:0 0 auto;width:20px;height:20px;margin-top:2px}
+.cg-feat .fico svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:2}
+.cg-feat h4{font-size:15px;font-weight:600;margin-bottom:3px}
+.cg-feat p{font-size:13px;color:var(--muted);line-height:1.5}
+
 /* ---------- founder ---------- */
 #founder{background:var(--bg-2)}
 .founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:54px;align-items:center}
@@ -212,7 +231,9 @@ footer{border-top:1px solid var(--line);padding:46px 0}
   .navlinks.open{transform:none}
   .navtoggle{display:block;z-index:95}
   .prob-grid,.pillars{grid-template-columns:1fr}
-  .sol-top,.lineage,.founder{grid-template-columns:1fr;gap:34px}
+  .sol-top,.lineage,.founder,.cg-showcase{grid-template-columns:1fr;gap:34px}
+  .cg-media{max-width:100%}
+  .cg-feats{grid-template-columns:1fr}
   .f-photo img,.f-photo::after{max-width:100%}
   .sec{padding:80px 0}
   .quote{margin-top:50px}
@@ -236,7 +257,8 @@ footer{border-top:1px solid var(--line);padding:46px 0}
   <div class="navlinks" id="navlinks">
     <a class="lnk" href="#problem">Problem</a>
     <a class="lnk" href="#solution">Solution</a>
-    <a class="lnk" href="#lineage">HexDigit</a>
+    <a class="lnk" href="#ciphergrip">CipherGrip</a>
+    <a class="lnk" href="#lineage">Lineage</a>
     <a class="lnk" href="#founder">Founder</a>
     <a class="btn btn-gold" href="#contact">Get in touch</a>
   </div>
@@ -249,12 +271,12 @@ footer{border-top:1px solid var(--line);padding:46px 0}
 <header class="hero" id="top">
   <div class="gridbg"></div>
   <div class="wrap">
-    <div class="eyebrow reveal"><span class="dot"></span> EMG-controlled prosthetics for the real world</div>
+    <div class="eyebrow reveal"><span class="dot"></span> The bionic hand is real — meet CipherGrip</div>
     <h1 class="reveal d1">Functional bionic hands.<br><span class="price">Under $2,000.</span></h1>
-    <p class="sub reveal d2">CipherBionics builds <b style="color:var(--txt)">CipherHand</b> — a true myoelectric prosthetic hand engineered for emerging markets. Intent-driven control, field-serviceable, and manufacturable locally. The technology exists; we're fixing the part that doesn't — affordability.</p>
+    <p class="sub reveal d2">CipherBionics builds <b style="color:var(--txt)">CipherGrip</b> — a true myoelectric bionic hand engineered for emerging markets. Intent-driven control, field-serviceable, and manufacturable locally. The technology exists; we're fixing the part that doesn't — affordability.</p>
     <div class="hero-cta reveal d3">
-      <a href="#contact" class="btn btn-gold">Get in touch →</a>
-      <a href="#lineage" class="btn btn-ghost">See the lineage</a>
+      <a href="#ciphergrip" class="btn btn-gold">Meet CipherGrip →</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
     </div>
     <svg class="waveform reveal d3" viewBox="0 0 640 64" preserveAspectRatio="none"><path id="wave" d=""/></svg>
     <div class="hero-foot reveal d3">
@@ -301,7 +323,8 @@ footer{border-top:1px solid var(--line);padding:46px 0}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Our solution</div>
-      <h2>Meet CipherHand.</h2>
+      <h2>Meet CipherGrip.</h2>
+      <p>An EMG-controlled bionic hand built to close the affordability gap — now real hardware, not a roadmap.</p>
     </div>
     <div class="sol-top">
       <div class="reveal">
@@ -318,7 +341,7 @@ footer{border-top:1px solid var(--line);padding:46px 0}
         <div class="bar-row"><div class="top"><span class="name">Ottobock bebionic</span><span class="val">$40,000+</span></div><div class="track"><div class="fill" data-w="100"></div></div></div>
         <div class="bar-row"><div class="top"><span class="name">Psyonic Ability Hand</span><span class="val">$15,500</span></div><div class="track"><div class="fill" data-w="39"></div></div></div>
         <div class="bar-row"><div class="top"><span class="name">Open Bionics Hero Arm</span><span class="val">$10,000+</span></div><div class="track"><div class="fill" data-w="25"></div></div></div>
-        <div class="bar-row ours"><div class="top"><span class="name">CipherHand</span><span class="val">$2,000</span></div><div class="track"><div class="fill" data-w="5"></div></div></div>
+        <div class="bar-row ours"><div class="top"><span class="name">CipherGrip</span><span class="val">$2,000</span></div><div class="track"><div class="fill" data-w="5"></div></div></div>
       </div>
     </div>
     <div class="pillars">
@@ -341,13 +364,61 @@ footer{border-top:1px solid var(--line);padding:46px 0}
   </div>
 </section>
 
+<!-- CIPHERGRIP -->
+<section class="sec" id="ciphergrip">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Introducing</div>
+      <h2>CipherGrip — the hand, realized.</h2>
+      <p>Not a concept. Not a render. A working five-finger EMG bionic hand, built and running on the bench.</p>
+    </div>
+    <div class="cg-showcase">
+      <div class="cg-media reveal">
+        <div class="video-frame">
+          <video playsinline preload="metadata" poster="assets/ciphergrip_poster.jpg">
+            <source src="assets/ciphergrip-demo.mp4" type="video/mp4">
+          </video>
+          <div class="vtag"><span class="gd">●</span> CipherGrip — live demo</div>
+          <div class="play-ov"><div class="pbtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </div>
+        <div class="cg-photo">
+          <img src="assets/cg_hand.jpg" alt="CipherGrip bionic hand prototype on the bench">
+          <span class="pcap">On the bench</span>
+        </div>
+      </div>
+      <div class="cg-body reveal d1">
+        <p class="cg-lead">CipherGrip takes the EMG decoding proven in <b>HexDigit</b> and scales it into a full articulated hand — reading intent straight from the forearm and translating it into real grip. Everything the field needs, at a price the field can actually reach.</p>
+        <div class="cg-feats">
+          <div class="cg-feat">
+            <span class="fico"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 2-6h3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h4>True EMG control</h4><p>Reads muscle intent from the residual forearm for natural open and close.</p></div>
+          </div>
+          <div class="cg-feat">
+            <span class="fico"><svg viewBox="0 0 24 24"><path d="M8 11V4.5a1.5 1.5 0 013 0V11M11 10.5V3.5a1.5 1.5 0 013 0V11M14 11V5.5a1.5 1.5 0 013 0V13c0 4-2.5 7-6.5 7S5 17 5 13v-1.5a1.5 1.5 0 013 0" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h4>Five articulated fingers</h4><p>Multiple functional grips for the tasks of everyday life.</p></div>
+          </div>
+          <div class="cg-feat">
+            <span class="fico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h4>3D-printed &amp; serviceable</h4><p>Field-repairable with locally sourced parts and basic tools.</p></div>
+          </div>
+          <div class="cg-feat">
+            <span class="fico"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h4>Under $2,000</h4><p>A fraction of the cost of comparable myoelectric hands.</p></div>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-gold">Bring CipherGrip to your patients →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- LINEAGE -->
 <section class="sec" id="lineage">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Product lineage</div>
       <h2>From a third thumb to a full hand.</h2>
-      <p>CipherHand isn't a render. It stands on hardware that's already in the world — built, documented, and shipped.</p>
+      <p>CipherGrip isn't a render. It stands on hardware that's already in the world — built, documented, and shipped.</p>
     </div>
     <div class="lineage">
       <div class="lin-media reveal">
@@ -372,11 +443,11 @@ footer{border-top:1px solid var(--line);padding:46px 0}
             <a href="#" target="_blank" rel="noopener">↗ Backed by Upside Down Labs</a>
           </div>
         </div>
-        <div class="tl future">
-          <div class="st">Next · In development</div>
-          <h3>CipherHand</h3>
-          <p>The same proven EMG decoding, scaled into a full five-finger prosthetic hand — serviceable, locally manufacturable, and priced under $2,000 for institutional and NGO channels.</p>
-          <div class="links"><a href="#contact">→ Follow the build</a></div>
+        <div class="tl">
+          <div class="st">Realized · Live prototype</div>
+          <h3>CipherGrip</h3>
+          <p>The same proven EMG decoding, now scaled into a full five-finger bionic hand — serviceable, locally manufacturable, and built for institutional and NGO channels under $2,000.</p>
+          <div class="links"><a href="#ciphergrip">→ See CipherGrip</a></div>
         </div>
       </div>
     </div>
@@ -410,7 +481,7 @@ footer{border-top:1px solid var(--line);padding:46px 0}
       </div>
     </div>
     <div class="quote reveal">
-      <p>"I taught myself EMG. I printed in TPU for the first time. I built it, documented it, and gave it to the world for free. That's what happens when I put my mind to something. <span class="gold">CipherHand is next.</span>"</p>
+      <p>"I taught myself EMG. I printed in TPU for the first time. I built it, documented it, and gave it to the world for free. That's what happens when I put my mind to something. <span class="gold">CipherGrip is next.</span>"</p>
       <div class="by">— Rahul Thareja · c1ph3r</div>
     </div>
   </div>
@@ -476,15 +547,14 @@ function animate(el){
 const nio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){animate(e.target);nio.unobserve(e.target)}})},{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>nio.observe(el));
 
-// hexdigit video: click-to-play with custom overlay
-(function(){
-  const frame=document.getElementById('hexvideo'); if(!frame)return;
-  const vid=frame.querySelector('video'), ov=document.getElementById('playov'), tag=frame.querySelector('.vtag');
-  function start(){vid.play();ov.classList.add('hide');tag.classList.add('hide');vid.setAttribute('controls','')}
+// videos: click-to-play with custom overlay (handles all .video-frame players)
+document.querySelectorAll('.video-frame').forEach(function(frame){
+  const vid=frame.querySelector('video'), ov=frame.querySelector('.play-ov'), tag=frame.querySelector('.vtag');
+  if(!vid||!ov)return;
+  function start(){vid.play();ov.classList.add('hide');if(tag)tag.classList.add('hide');vid.setAttribute('controls','')}
   ov.addEventListener('click',start);
-  vid.addEventListener('pause',()=>{if(!vid.ended&&vid.currentTime>0){/*keep controls*/}});
-  vid.addEventListener('ended',()=>{ov.classList.remove('hide');tag.classList.remove('hide');vid.removeAttribute('controls');vid.currentTime=0});
-})();
+  vid.addEventListener('ended',()=>{ov.classList.remove('hide');if(tag)tag.classList.remove('hide');vid.removeAttribute('controls');vid.currentTime=0});
+});
 
 // animated EMG waveform in hero
 (function(){

@@ -11,3 +11,8 @@ desktop.ini
 # Logs / temp
 *.log
 .tmp/
+
+# Raw / oversized source video — the compressed web version is committed instead
+assets/CipherGrip.mp4
+assets/CipherGrip_web.mp4
+assets/CipherGrip_final.mp4
